@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -185,8 +185,8 @@ dialog div{display:grid;gap:10px;margin-top:20px}
   </header>
   <div id="tools">
     <div class="search"><svg class="i"><use href="#i-search"/></svg>
-      <input class="in" id="q" type="search" placeholder="Найти рецепт" aria-label="Поиск по названию" autocomplete="off" enterkeyhint="search">
-      <button class="ib" id="qx" aria-label="Очистить поиск" hidden><svg class="i"><use href="#i-x"/></svg></button></div>
+      <input class="in" id="q" type="search" placeholder="Знайти рецепт" aria-label="Пошук за назвою" autocomplete="off" enterkeyhint="search">
+      <button class="ib" id="qx" aria-label="Очистити пошук" hidden><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="chips" id="chips"></div>
   </div>
   <div id="cards"></div>
@@ -196,49 +196,49 @@ dialog div{display:grid;gap:10px;margin-top:20px}
 
 <main class="screen" id="edit">
   <header class="top"><button class="ib" data-act="back" aria-label="Назад"><svg class="i"><use href="#i-back"/></svg></button><h1 id="eh"></h1></header>
-  <div class="f"><label class="l" for="et">Название</label>
-    <input class="in" id="et" maxlength="120" placeholder="Например, бабушкин борщ" autocomplete="off">
-    <p class="err" id="eterr" hidden>Введите название рецепта</p></div>
-  <div class="f"><span class="l">Категория</span><div class="cats" id="ecats"></div></div>
+  <div class="f"><label class="l" for="et">Назва</label>
+    <input class="in" id="et" maxlength="120" placeholder="Наприклад, бабусин борщ" autocomplete="off">
+    <p class="err" id="eterr" hidden>Введіть назву рецепта</p></div>
+  <div class="f"><span class="l">Категорія</span><div class="cats" id="ecats"></div></div>
   <div class="f"><span class="l">Фото</span>
     <div class="pv" id="epic"></div>
     <div class="pbtn"><button class="btn sec" data-act="gallery"><svg class="i"><use href="#i-img"/></svg>Галерея</button><button class="btn sec" data-act="camera"><svg class="i"><use href="#i-cam"/></svg>Камера</button></div>
-    <div id="stubbox"><p class="hint" style="margin:14px 0 8px">Нет фото? Выберите картинку:</p><div class="stubs" id="stubs"></div></div>
-    <button class="btn dgr wide" id="nophoto" data-act="nophoto" style="margin-top:10px">Убрать фото</button>
+    <div id="stubbox"><p class="hint" style="margin:14px 0 8px">Немає фото? Виберіть картинку:</p><div class="stubs" id="stubs"></div></div>
+    <button class="btn dgr wide" id="nophoto" data-act="nophoto" style="margin-top:10px">Прибрати фото</button>
     <input type="file" id="fgal" accept="image/*" hidden><input type="file" id="fcam" accept="image/*" capture="environment" hidden></div>
-  <div class="f"><span class="l">Ингредиенты</span><div id="rows"></div>
-    <button class="btn dash wide" data-act="addrow"><svg class="i"><use href="#i-plus"/></svg>Добавить ингредиент</button></div>
-  <div class="f"><label class="l" for="es">Способ приготовления</label>
+  <div class="f"><span class="l">Інгредієнти</span><div id="rows"></div>
+    <button class="btn dash wide" data-act="addrow"><svg class="i"><use href="#i-plus"/></svg>Додати інгредієнт</button></div>
+  <div class="f"><label class="l" for="es">Спосіб приготування</label>
     <button class="btn mic wide" id="mic" data-act="mic"></button>
     <div class="live" id="live" aria-live="polite" hidden></div>
     <div class="fail" id="fail" role="alert" hidden></div>
-    <textarea class="in" id="es" placeholder="Напишите сами или надиктуйте кнопкой выше"></textarea></div>
-  <div class="bar"><button class="btn pri wide" data-act="save">Сохранить рецепт</button></div>
+    <textarea class="in" id="es" placeholder="Напишіть самі або надиктуйте кнопкою вище"></textarea></div>
+  <div class="bar"><button class="btn pri wide" data-act="save">Зберегти рецепт</button></div>
 </main>
 
 <main class="screen" id="set">
-  <h1 style="font-size:26px;font-weight:900;margin:6px 0 16px">Настройки</h1>
-  <section class="pn"><h2>Распознавание голоса</h2>
-    <p class="hint">Для диктовки рецептов. Без ключа работает встроенное распознавание телефона.</p>
+  <h1 style="font-size:26px;font-weight:900;margin:6px 0 16px">Налаштування</h1>
+  <section class="pn"><h2>Розпізнавання голосу</h2>
+    <p class="hint">Для диктування рецептів. Без ключа працює вбудоване розпізнавання телефону.</p>
     <div id="provs"></div>
     <div class="key"><label class="l" for="key" id="keyl"></label>
-      <input class="in" id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Вставьте ключ">
-      <button class="ib" data-act="eye" aria-label="Показать или скрыть ключ"><svg class="i"><use href="#i-eye"/></svg></button></div>
-    <p class="hint" style="margin:0">Ключ хранится только на этом устройстве и не попадает в экспорт. <a id="keyurl" target="_blank" rel="noopener">Где взять ключ</a></p>
-    <div class="two"><button class="btn sec" data-act="keysave">Сохранить</button><button class="btn pri" data-act="keytest" id="ktest">Проверить</button></div>
+      <input class="in" id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Вставте ключ">
+      <button class="ib" data-act="eye" aria-label="Показати або приховати ключ"><svg class="i"><use href="#i-eye"/></svg></button></div>
+    <p class="hint" style="margin:0">Ключ зберігається лише на цьому пристрої й не потрапляє в експорт. <a id="keyurl" target="_blank" rel="noopener">Де взяти ключ</a></p>
+    <div class="two"><button class="btn sec" data-act="keysave">Зберегти</button><button class="btn pri" data-act="keytest" id="ktest">Перевірити</button></div>
     <p class="msg" id="kmsg" role="status" hidden></p></section>
-  <section class="pn"><h2>Резервная копия</h2>
-    <p class="hint">Рецепты живут только в этом телефоне. Время от времени сохраняйте копию.</p>
-    <button class="btn sec wide" data-act="export"><svg class="i"><use href="#i-out"/></svg>Экспорт в JSON</button>
-    <button class="btn sec wide" data-act="import" style="margin-top:10px"><svg class="i"><use href="#i-in"/></svg>Импорт из JSON</button>
+  <section class="pn"><h2>Резервна копія</h2>
+    <p class="hint">Рецепти зберігаються лише в цьому телефоні. Час від часу робіть копію.</p>
+    <button class="btn sec wide" data-act="export"><svg class="i"><use href="#i-out"/></svg>Експорт у JSON</button>
+    <button class="btn sec wide" data-act="import" style="margin-top:10px"><svg class="i"><use href="#i-in"/></svg>Імпорт із JSON</button>
     <input type="file" id="fjson" accept="*/*" hidden></section>
-  <section class="pn"><h2>Память приложения</h2><div class="meter" id="meter"><i></i></div><p class="hint" id="mtxt" style="margin:0"></p></section>
+  <section class="pn"><h2>Пам’ять застосунку</h2><div class="meter" id="meter"><i></i></div><p class="hint" id="mtxt" style="margin:0"></p></section>
 </main>
 
 <nav id="nav"><div>
-  <button data-act="home" id="nl"><svg class="i"><use href="#i-book"/></svg>Рецепты</button>
-  <button data-act="new" class="add"><span><svg class="i"><use href="#i-plus"/></svg></span>Добавить</button>
-  <button data-act="settings" id="ns"><svg class="i"><use href="#i-set"/></svg>Настройки</button>
+  <button data-act="home" id="nl"><svg class="i"><use href="#i-book"/></svg>Рецепти</button>
+  <button data-act="new" class="add"><span><svg class="i"><use href="#i-plus"/></svg></span>Додати</button>
+  <button data-act="settings" id="ns"><svg class="i"><use href="#i-set"/></svg>Налаштування</button>
 </div></nav>
 <div id="toast" role="status"></div>
 <dialog id="dlg"><h2></h2><p></p><div></div></dialog>
@@ -270,16 +270,17 @@ const native = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.is
 const plug = n => native && Capacitor.Plugins && Capacitor.Plugins[n];
 
 /* ===== Категории и рисованные заглушки ===== */
-const CATS = ['Супы', 'Второе', 'Выпечка', 'Салаты', 'Заготовки', 'Разное'];
+const CATS = ['Супи', 'Другі страви', 'Випічка', 'Салати', 'Заготівлі', 'Різне'];
+const OLD = { 'Супы': 'Супи', 'Второе': 'Другі страви', 'Выпечка': 'Випічка', 'Салаты': 'Салати', 'Заготовки': 'Заготівлі', 'Разное': 'Різне' }, uaCat = c => (typeof c === 'string' && OLD[c]) || c; // рецепты и копии из русской версии
 const ART = {
-  'Супы': ['#F6C9A4', '<path d="M62 22q-6 7 0 13t0 13M80 18q-6 7 0 14t0 14M98 22q-6 7 0 13t0 13" fill="none" stroke="#FFFCF6" stroke-width="4.500" stroke-linecap="round"/><ellipse cx="80" cy="64" rx="44" ry="11" fill="#FFFCF6"/><ellipse cx="80" cy="64" rx="37" ry="7.500" fill="#C6452A"/><circle cx="68" cy="63" r="3" fill="#7C8F3C"/><circle cx="90" cy="65" r="3" fill="#F2B33D"/><circle cx="80" cy="61" r="2.500" fill="#7C8F3C"/><path d="M36 65c0 24 18 36 44 36s44-12 44-36c-8 7-24 10-44 10s-36-3-44-10z" fill="#FFFCF6"/><path d="M41 82c18 8 60 8 78 0" fill="none" stroke="#E8804F" stroke-width="4"/>'],
-  'Второе': ['#E9BE77', '<rect x="112" y="57" width="42" height="9" rx="4.500" fill="#6B4330"/><circle cx="76" cy="61" r="42" fill="#4A3228"/><circle cx="76" cy="61" r="35" fill="#5F4234"/><path d="M52 56c1-14 17-18 28-14 14 4 23 13 18 25s-14 15-25 13-22-10-21-24z" fill="#FFFCF6"/><circle cx="75" cy="59" r="10" fill="#F2A92E"/><circle cx="72" cy="56" r="3" fill="#FBD583"/>'],
-  'Выпечка': ['#EBD3AE', '<path d="M30 76c-6-26 14-42 50-42s56 16 50 42c-1 9-8 14-17 14H47c-9 0-16-5-17-14z" fill="#C67B36"/><path d="M36 70c-3-20 14-31 44-31s47 11 44 31" fill="#DC9A50"/><path d="M58 46q8 10 4 24M80 43q8 11 4 27M102 47q6 10 2 23" fill="none" stroke="#F8DDAE" stroke-width="6" stroke-linecap="round"/><rect x="24" y="90" width="112" height="7" rx="3.500" fill="#8B5530"/>'],
-  'Салаты': ['#CBD39A', '<ellipse cx="58" cy="51" rx="21" ry="14" transform="rotate(-28 58 51)" fill="#6F8A35"/><ellipse cx="99" cy="50" rx="22" ry="14" transform="rotate(26 99 50)" fill="#8AA548"/><ellipse cx="78" cy="42" rx="14" ry="19" fill="#7E9A3E"/><circle cx="62" cy="59" r="10" fill="#CB4329"/><circle cx="97" cy="60" r="9" fill="#CB4329"/><circle cx="80" cy="58" r="9" fill="#F4F0CF"/><circle cx="80" cy="58" r="4" fill="#DDE3A8"/><path d="M34 62h92c0 25-18 40-46 40S34 87 34 62z" fill="#B97A43"/><path d="M34 62h92l-1 9H35z" fill="#D19A62"/>'],
-  'Заготовки': ['#EDB4A0', '<rect x="52" y="16" width="56" height="15" rx="5" fill="#F2B33D"/><path d="M54 31h52c8 6 11 12 11 20v42c0 7-4 11-11 11H54c-7 0-11-4-11-11V51c0-8 3-14 11-20z" fill="#FFFCF6"/><path d="M49 52h62v40c0 5-3 7-7 7H56c-4 0-7-2-7-7z" fill="#B93A32"/><circle cx="62" cy="62" r="7" fill="#D9604C"/><circle cx="98" cy="64" r="7" fill="#D9604C"/><circle cx="80" cy="59" r="6" fill="#D9604C"/><rect x="57" y="72" width="46" height="19" rx="3" fill="#FFF3DD"/><path d="M64 79h32M64 85h20" stroke="#C49A6C" stroke-width="3" stroke-linecap="round"/>'],
-  'Разное': ['#D9C3A5', '<g transform="rotate(26 102 40)"><rect x="99" y="34" width="6" height="42" rx="3" fill="#A96A35"/><ellipse cx="102" cy="26" rx="9" ry="13" fill="#C98F56"/></g><path d="M40 60h80v26c0 10-6 16-16 16H56c-10 0-16-6-16-16z" fill="#BC4F28"/><rect x="32" y="54" width="96" height="9" rx="4.500" fill="#6B4330"/><path d="M50 72v10q0 8 7 9" fill="none" stroke="#EB9B78" stroke-width="4" stroke-linecap="round"/>']
+  'Супи': ['#F6C9A4', '<path d="M62 22q-6 7 0 13t0 13M80 18q-6 7 0 14t0 14M98 22q-6 7 0 13t0 13" fill="none" stroke="#FFFCF6" stroke-width="4.500" stroke-linecap="round"/><ellipse cx="80" cy="64" rx="44" ry="11" fill="#FFFCF6"/><ellipse cx="80" cy="64" rx="37" ry="7.500" fill="#C6452A"/><circle cx="68" cy="63" r="3" fill="#7C8F3C"/><circle cx="90" cy="65" r="3" fill="#F2B33D"/><circle cx="80" cy="61" r="2.500" fill="#7C8F3C"/><path d="M36 65c0 24 18 36 44 36s44-12 44-36c-8 7-24 10-44 10s-36-3-44-10z" fill="#FFFCF6"/><path d="M41 82c18 8 60 8 78 0" fill="none" stroke="#E8804F" stroke-width="4"/>'],
+  'Другі страви': ['#E9BE77', '<rect x="112" y="57" width="42" height="9" rx="4.500" fill="#6B4330"/><circle cx="76" cy="61" r="42" fill="#4A3228"/><circle cx="76" cy="61" r="35" fill="#5F4234"/><path d="M52 56c1-14 17-18 28-14 14 4 23 13 18 25s-14 15-25 13-22-10-21-24z" fill="#FFFCF6"/><circle cx="75" cy="59" r="10" fill="#F2A92E"/><circle cx="72" cy="56" r="3" fill="#FBD583"/>'],
+  'Випічка': ['#EBD3AE', '<path d="M30 76c-6-26 14-42 50-42s56 16 50 42c-1 9-8 14-17 14H47c-9 0-16-5-17-14z" fill="#C67B36"/><path d="M36 70c-3-20 14-31 44-31s47 11 44 31" fill="#DC9A50"/><path d="M58 46q8 10 4 24M80 43q8 11 4 27M102 47q6 10 2 23" fill="none" stroke="#F8DDAE" stroke-width="6" stroke-linecap="round"/><rect x="24" y="90" width="112" height="7" rx="3.500" fill="#8B5530"/>'],
+  'Салати': ['#CBD39A', '<ellipse cx="58" cy="51" rx="21" ry="14" transform="rotate(-28 58 51)" fill="#6F8A35"/><ellipse cx="99" cy="50" rx="22" ry="14" transform="rotate(26 99 50)" fill="#8AA548"/><ellipse cx="78" cy="42" rx="14" ry="19" fill="#7E9A3E"/><circle cx="62" cy="59" r="10" fill="#CB4329"/><circle cx="97" cy="60" r="9" fill="#CB4329"/><circle cx="80" cy="58" r="9" fill="#F4F0CF"/><circle cx="80" cy="58" r="4" fill="#DDE3A8"/><path d="M34 62h92c0 25-18 40-46 40S34 87 34 62z" fill="#B97A43"/><path d="M34 62h92l-1 9H35z" fill="#D19A62"/>'],
+  'Заготівлі': ['#EDB4A0', '<rect x="52" y="16" width="56" height="15" rx="5" fill="#F2B33D"/><path d="M54 31h52c8 6 11 12 11 20v42c0 7-4 11-11 11H54c-7 0-11-4-11-11V51c0-8 3-14 11-20z" fill="#FFFCF6"/><path d="M49 52h62v40c0 5-3 7-7 7H56c-4 0-7-2-7-7z" fill="#B93A32"/><circle cx="62" cy="62" r="7" fill="#D9604C"/><circle cx="98" cy="64" r="7" fill="#D9604C"/><circle cx="80" cy="59" r="6" fill="#D9604C"/><rect x="57" y="72" width="46" height="19" rx="3" fill="#FFF3DD"/><path d="M64 79h32M64 85h20" stroke="#C49A6C" stroke-width="3" stroke-linecap="round"/>'],
+  'Різне': ['#D9C3A5', '<g transform="rotate(26 102 40)"><rect x="99" y="34" width="6" height="42" rx="3" fill="#A96A35"/><ellipse cx="102" cy="26" rx="9" ry="13" fill="#C98F56"/></g><path d="M40 60h80v26c0 10-6 16-16 16H56c-10 0-16-6-16-16z" fill="#BC4F28"/><rect x="32" y="54" width="96" height="9" rx="4.500" fill="#6B4330"/><path d="M50 72v10q0 8 7 9" fill="none" stroke="#EB9B78" stroke-width="4" stroke-linecap="round"/>']
 };
-const stub = c => { const a = ART[c] || ART['Разное']; return `<svg class="pic" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-160" y="-160" width="480" height="440" fill="${a[0]}"/>${a[1]}</svg>`; };
+const stub = c => { const a = ART[c] || ART['Різне']; return `<svg class="pic" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-160" y="-160" width="480" height="440" fill="${a[0]}"/>${a[1]}</svg>`; };
 
 /* ===== Хранилище (localStorage, фото отдельно от списка) ===== */
 const LIMIT = 5200000; // символов, предел WebView
@@ -300,7 +301,7 @@ function clean(r) { // приводит запись к безопасному �
   if (!r || typeof r !== 'object' || !str(r.title, 120).trim()) return null;
   return {
     id: typeof r.id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(r.id) ? r.id : uid(), title: str(r.title, 120).trim(),
-    cat: CATS.includes(r.cat) ? r.cat : 'Разное', stub: CATS.includes(r.stub) ? r.stub : '',
+    cat: CATS.includes(uaCat(r.cat)) ? uaCat(r.cat) : 'Різне', stub: CATS.includes(uaCat(r.stub)) ? uaCat(r.stub) : '',
     ing: (Array.isArray(r.ing) ? r.ing : []).slice(0, 200).map(i => ({ n: str(i && i.n, 200).trim(), q: str(i && i.q, 80).trim() })).filter(i => i.n || i.q),
     steps: str(r.steps, 100000), at: Number(r.at) || Date.now(), photo: !!r.photo
   };
@@ -360,15 +361,15 @@ let cat = '', query = '';
 const norm = s => s.toLowerCase().replace(/ё/g, 'е').trim();
 const pic = (r, alt) => { const p = photoOf(r); return p ? `<img class="pic" src="${esc(p)}" alt="${esc(alt || '')}">` : stub(r.stub || r.cat); };
 function renderList() {
-  $('count').textContent = recipes.length ? plural(recipes.length, 'рецепт', 'рецепта', 'рецептов') : 'Книга домашних рецептов';
+  $('count').textContent = recipes.length ? plural(recipes.length, 'рецепт', 'рецепти', 'рецептів') : 'Книга домашніх рецептів';
   $('tools').hidden = !recipes.length; $('qx').hidden = !query;
-  $('chips').innerHTML = ['', ...CATS].map(c => `<button class="chip" data-cat="${c}" aria-pressed="${c === cat}">${c || 'Все'}</button>`).join('');
+  $('chips').innerHTML = ['', ...CATS].map(c => `<button class="chip" data-cat="${c}" aria-pressed="${c === cat}">${c || 'Усі'}</button>`).join('');
   if (!recipes.length) {
-    $('cards').innerHTML = `<div class="empty"><svg class="art" viewBox="22 22 64 62" aria-hidden="true">${$('logoArt').innerHTML}</svg><h2>Здесь будут ваши рецепты</h2><p>Запишите первый: название, продукты и как готовить. Текст можно надиктовать.</p><button class="btn pri wide" data-act="new">${icon('plus')}Добавить первый рецепт</button></div>`; return;
+    $('cards').innerHTML = `<div class="empty"><svg class="art" viewBox="22 22 64 62" aria-hidden="true">${$('logoArt').innerHTML}</svg><h2>Тут будуть ваші рецепти</h2><p>Запишіть перший: назву, продукти та як готувати. Текст можна надиктувати.</p><button class="btn pri wide" data-act="new">${icon('plus')}Додати перший рецепт</button></div>`; return;
   }
   const q = norm(query), l = recipes.filter(r => (!cat || r.cat === cat) && norm(r.title).includes(q)).sort((a, b) => b.at - a.at);
-  $('cards').innerHTML = l.length ? '<div class="grid">' + l.map(r => `<button class="card" data-open="${r.id}">${pic(r)}<div><h3>${esc(r.title)}</h3><p>${r.ing.length ? plural(r.ing.length, 'ингредиент', 'ингредиента', 'ингредиентов') : 'Без ингредиентов'}</p></div></button>`).join('') + '</div>'
-    : `<div class="empty"><h2>Ничего не нашлось</h2><p>${q ? 'Попробуйте другое слово или уберите фильтр.' : 'В этой категории пока нет рецептов.'}</p><button class="btn sec" data-act="reset">Показать все</button></div>`;
+  $('cards').innerHTML = l.length ? '<div class="grid">' + l.map(r => `<button class="card" data-open="${r.id}">${pic(r)}<div><h3>${esc(r.title)}</h3><p>${r.ing.length ? plural(r.ing.length, 'інгредієнт', 'інгредієнти', 'інгредієнтів') : 'Без інгредієнтів'}</p></div></button>`).join('') + '</div>'
+    : `<div class="empty"><h2>Нічого не знайдено</h2><p>${q ? 'Спробуйте інше слово або приберіть фільтр.' : 'У цій категорії поки немає рецептів.'}</p><button class="btn sec" data-act="reset">Показати всі</button></div>`;
 }
 $('q').addEventListener('input', e => { query = e.target.value; renderList(); });
 $('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
@@ -381,16 +382,16 @@ function openRecipe(id) {
   const ck = checks[id] = checks[id] || new Set();
   $('view').innerHTML = `<div class="hero">${pic(r, r.title)}<button class="ib" data-act="back" aria-label="Назад">${icon('back')}</button></div>
   <article class="sheet"><div class="rings" aria-hidden="true">${'<i></i>'.repeat(9)}</div><p class="tag">${r.cat}</p><h1>${esc(r.title)}</h1>
-  <h2>Ингредиенты</h2>${r.ing.length ? r.ing.map((i, n) => `<label class="chk"><input type="checkbox" data-ck="${n}" ${ck.has(n) ? 'checked' : ''}><span>${esc(i.n || i.q)}</span>${i.n && i.q ? `<b>${esc(i.q)}</b>` : ''}</label>`).join('') : '<p class="none">Не указаны</p>'}
-  <h2>Способ приготовления</h2>${r.steps.trim() ? `<div class="steps">${esc(r.steps.trim())}</div>` : '<p class="none">Пока не записан</p>'}
-  <div class="acts"><button class="btn pri" data-act="edit">${icon('pen')}Редактировать</button><button class="btn dgr" data-act="del">${icon('del')}Удалить</button></div></article>`;
+  <h2>Інгредієнти</h2>${r.ing.length ? r.ing.map((i, n) => `<label class="chk"><input type="checkbox" data-ck="${n}" ${ck.has(n) ? 'checked' : ''}><span>${esc(i.n || i.q)}</span>${i.n && i.q ? `<b>${esc(i.q)}</b>` : ''}</label>`).join('') : '<p class="none">Не вказано</p>'}
+  <h2>Спосіб приготування</h2>${r.steps.trim() ? `<div class="steps">${esc(r.steps.trim())}</div>` : '<p class="none">Ще не записано</p>'}
+  <div class="acts"><button class="btn pri" data-act="edit">${icon('pen')}Редагувати</button><button class="btn dgr" data-act="del">${icon('del')}Видалити</button></div></article>`;
   go('view');
 }
 async function delRecipe() {
-  const r = recipes.find(x => x.id === cur); if (!r || !await ask('Удалить рецепт?', `«${r.title}» исчезнет насовсем.`, 'Удалить', 'Оставить', 'dgr2')) return;
+  const r = recipes.find(x => x.id === cur); if (!r || !await ask('Видалити рецепт?', `«${r.title}» зникне назавжди.`, 'Видалити', 'Залишити', 'dgr2')) return;
   const next = recipes.filter(x => x !== r);
-  try { saveList(next); } catch { return toast('Не удалось удалить. Попробуйте ещё раз'); }
-  recipes = next; LS.del('cn.photo.' + r.id); delete checks[r.id]; go('list'); toast('Рецепт удалён');
+  try { saveList(next); } catch { return toast('Не вдалося видалити. Спробуйте ще раз'); }
+  recipes = next; LS.del('cn.photo.' + r.id); delete checks[r.id]; go('list'); toast('Рецепт видалено');
 }
 
 /* ===== Редактор ===== */
@@ -398,9 +399,9 @@ let ed = null, orig = '';
 const snap = () => JSON.stringify([ed.title, ed.cat, ed.stub, ed.img, ed.ing.filter(i => i.n.trim() || i.q.trim()), ed.steps]);
 function openEditor(r, draft) {
   ed = draft || (r ? { id: r.id, title: r.title, cat: r.cat, stub: r.stub, img: photoOf(r), ing: r.ing.map(i => ({ ...i })), steps: r.steps }
-    : { id: null, title: '', cat: cat || 'Супы', stub: '', img: null, ing: [], steps: '' });
+    : { id: null, title: '', cat: cat || 'Супи', stub: '', img: null, ing: [], steps: '' });
   orig = draft ? '' : snap(); if (!ed.ing.length) ed.ing.push({ n: '', q: '' });
-  $('eh').textContent = ed.id ? 'Редактирование' : 'Новый рецепт';
+  $('eh').textContent = ed.id ? 'Редагування' : 'Новий рецепт';
   $('et').value = ed.title; $('es').value = ed.steps; badTitle(false); clearFail(); $('live').hidden = true;
   drawCats(); drawPic(); drawRows(); drawMic(); go('edit'); grow();
 }
@@ -411,7 +412,7 @@ function drawPic() {
   $('stubs').innerHTML = CATS.map(c => `<button data-stub="${c}" aria-label="Картинка: ${c}" aria-pressed="${c === (ed.stub || ed.cat)}">${stub(c)}</button>`).join('');
 }
 function drawRows(focus) {
-  $('rows').innerHTML = ed.ing.map((i, n) => `<div class="row"><input class="in n" data-n="${n}" value="${esc(i.n)}" maxlength="200" placeholder="Продукт" aria-label="Продукт ${n + 1}" autocomplete="off" enterkeyhint="next"><input class="in q" data-q="${n}" value="${esc(i.q)}" maxlength="80" placeholder="Сколько" aria-label="Количество ${n + 1}" autocomplete="off" enterkeyhint="next"><button class="ib" data-rm="${n}" aria-label="Удалить строку ${n + 1}">${icon('del')}</button></div>`).join('');
+  $('rows').innerHTML = ed.ing.map((i, n) => `<div class="row"><input class="in n" data-n="${n}" value="${esc(i.n)}" maxlength="200" placeholder="Продукт" aria-label="Продукт ${n + 1}" autocomplete="off" enterkeyhint="next"><input class="in q" data-q="${n}" value="${esc(i.q)}" maxlength="80" placeholder="Скільки" aria-label="Кількість ${n + 1}" autocomplete="off" enterkeyhint="next"><button class="ib" data-rm="${n}" aria-label="Видалити рядок ${n + 1}">${icon('del')}</button></div>`).join('');
   if (focus != null) { const e = $('rows').querySelector(`[data-n="${focus}"]`); if (e) e.focus(); }
 }
 function addRow() { ed.ing.push({ n: '', q: '' }); drawRows(ed.ing.length - 1); }
@@ -436,14 +437,14 @@ const dropDraft = () => { clearTimeout(dt); LS.del('cn.draft'); };
 async function pickImage(input) {
   const f = input.files[0]; input.value = ''; if (!f || !ed) return; const at = ed, u = URL.createObjectURL(f);
   try { const d = await shrink(u); if (ed === at) { ed.img = d; drawPic(); keepDraft(); } }
-  catch { toast('Не удалось открыть это фото. Попробуйте другое'); } finally { URL.revokeObjectURL(u); }
+  catch { toast('Не вдалося відкрити це фото. Спробуйте інше'); } finally { URL.revokeObjectURL(u); }
 }
 $('fgal').onchange = $('fcam').onchange = e => pickImage(e.target);
 
 let saving = false;
 async function saveRecipe() {
   if (saving) return;
-  if (R.st !== 'idle') return toast(R.st === 'busy' ? 'Подождите, речь ещё распознаётся' : 'Сначала остановите запись');
+  if (R.st !== 'idle') return toast(R.st === 'busy' ? 'Зачекайте, мовлення ще розпізнається' : 'Спочатку зупиніть запис');
   if (!ed.title.trim()) { badTitle(true); $('et').scrollIntoView({ block: 'center' }); return $('et').focus({ preventScroll: true }); }
   saving = true; dropDraft();
   const id = ed.id || uid(), pk = 'cn.photo.' + id, oldP = LS.get(pk), old = recipes.find(r => r.id === id);
@@ -454,21 +455,21 @@ async function saveRecipe() {
     const r = clean({ ...ed, id, photo: !!ed.img && !noFit, at: old ? old.at : Date.now() });
     const next = old ? recipes.map(x => x === old ? r : x) : [...recipes, r];
     saveList(next); recipes = next; delete checks[id]; ed = null; openRecipe(id);
-    toast(noFit ? 'Рецепт сохранён без фото: память заполнена. Удалите лишние фото или рецепты' : 'Рецепт сохранён', noFit ? 6000 : 2500);
+    toast(noFit ? 'Рецепт збережено без фото: пам’ять заповнена. Видаліть зайві фото або рецепти' : 'Рецепт збережено', noFit ? 6000 : 2500);
   } catch {
     try { if (oldP) LS.set(pk, oldP); else LS.del(pk); } catch {}
-    writeDraft(); ask('Память заполнена', 'Рецепт не сохранён, но текст остался на экране. Удалите ненужные рецепты или фото и сохраните снова.', 'Понятно');
+    writeDraft(); ask('Пам’ять заповнена', 'Рецепт не збережено, але текст залишився на екрані. Видаліть непотрібні рецепти або фото і збережіть знову.', 'Зрозуміло');
   } finally { saving = false; }
 }
 async function leaveEditor() {
   if (saving) return;
-  if ((snap() !== orig || R.st !== 'idle') && !await ask('Выйти без сохранения?', 'Изменения в рецепте пропадут.', 'Выйти', 'Продолжить', 'dgr2')) return;
+  if ((snap() !== orig || R.st !== 'idle') && !await ask('Вийти без збереження?', 'Зміни в рецепті зникнуть.', 'Вийти', 'Продовжити', 'dgr2')) return;
   abortRec(); dropDraft(); const id = ed && ed.id; ed = null; id ? openRecipe(id) : go('list');
 }
 
 /* ===== Диктовка ===== */
 const PROV = {
-  openai: { name: 'OpenAI', note: 'Whisper и GPT-Transcribe', url: 'https://platform.openai.com/api-keys', base: 'https://api.openai.com/v1', models: ['gpt-transcribe', 'whisper-1'] },
+  openai: { name: 'OpenAI', note: 'Whisper і GPT-Transcribe', url: 'https://platform.openai.com/api-keys', base: 'https://api.openai.com/v1', models: ['gpt-transcribe', 'whisper-1'] },
   groq: { name: 'Groq', note: 'Whisper Large v3', url: 'https://console.groq.com/keys', base: 'https://api.groq.com/openai/v1', models: ['whisper-large-v3-turbo', 'whisper-large-v3'] },
   gemini: { name: 'Google Gemini', note: 'Gemini Flash', url: 'https://aistudio.google.com/apikey', base: 'https://generativelanguage.googleapis.com/v1beta', models: ['gemini-3.8-flash', 'gemini-flash-latest'] }
 };
@@ -477,13 +478,13 @@ const R = { st: 'idle', sid: 0 }; // idle | ask | rec | busy
 const mmss = s => String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60 | 0).padStart(2, '0');
 function drawMic() {
   const b = $('mic'); b.classList.toggle('rec', R.st === 'rec'); b.disabled = R.st === 'busy' || R.st === 'ask';
-  b.innerHTML = R.st === 'rec' ? `<i class="dot"></i><span class="t" id="rt">${mmss((Date.now() - R.t0) / 1000)}</span>${R.an ? '<span class="lv" id="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ''}Остановить`
-    : R.st === 'busy' ? '<i class="spin"></i>Распознаю речь…' : R.st === 'ask' ? '<i class="spin"></i>Включаю микрофон…' : '<span aria-hidden="true">🎙️</span>Надиктовать способ приготовления';
+  b.innerHTML = R.st === 'rec' ? `<i class="dot"></i><span class="t" id="rt">${mmss((Date.now() - R.t0) / 1000)}</span>${R.an ? '<span class="lv" id="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ''}Зупинити`
+    : R.st === 'busy' ? '<i class="spin"></i>Розпізнаю мовлення…' : R.st === 'ask' ? '<i class="spin"></i>Вмикаю мікрофон…' : '<span aria-hidden="true">🎙️</span>Надиктувати спосіб приготування';
 }
 function setSt(s) { R.st = s; drawMic(); }
 function tick() {
   const s = (Date.now() - R.t0) / 1000; const e = $('rt'); if (e) e.textContent = mmss(s);
-  if (s >= MAXSEC) { toast('Достигнут предел 7 минут, запись остановлена'); stopRec(); }
+  if (s >= MAXSEC) { toast('Досягнуто межі 7 хвилин, запис зупинено'); stopRec(); }
 }
 function meter() {
   if (R.st !== 'rec' || !R.an) return; const a = new Uint8Array(R.an.fftSize); R.an.getByteTimeDomainData(a);
@@ -497,10 +498,10 @@ function addText(t) {
   const o = ed.steps.replace(/\s+$/, ''); ed.steps = o ? o + '\n' + t : t; $('es').value = ed.steps; grow(); keepDraft(); return true;
 }
 const clearFail = () => { R.blob = null; $('fail').hidden = true; };
-function showFail(msg, retry) { $('fail').innerHTML = `<span>${esc(msg)}</span>` + (retry ? '<br><button class="btn pri" data-act="retry">Распознать ещё раз</button>' : ''); $('fail').hidden = false; }
-const denied = () => ask('Нет доступа к микрофону', native
-  ? 'Чтобы диктовать рецепты, разрешите микрофон:\nНастройки телефона → Приложения → CookNote → Разрешения → Микрофон.'
-  : 'Разрешите микрофон для этой страницы в настройках браузера и нажмите кнопку снова.', 'Понятно');
+function showFail(msg, retry) { $('fail').innerHTML = `<span>${esc(msg)}</span>` + (retry ? '<br><button class="btn pri" data-act="retry">Розпізнати ще раз</button>' : ''); $('fail').hidden = false; }
+const denied = () => ask('Немає доступу до мікрофона', native
+  ? 'Щоб диктувати рецепти, дозвольте мікрофон:\nНалаштування телефону → Додатки → CookNote → Дозволи → Мікрофон.'
+  : 'Дозвольте мікрофон для цієї сторінки в налаштуваннях браузера й натисніть кнопку знову.', 'Зрозуміло');
 
 function micTap() {
   if (R.st === 'rec') return stopRec(); if (R.st !== 'idle') return;
@@ -515,23 +516,23 @@ function abortRec() {
 function stopRec() { if (R.st !== 'rec') return; if (R.stopSp) { const f = R.stopSp; R.stopSp = null; f(); } else if (R.mr && R.mr.state !== 'inactive') R.mr.stop(); }
 
 async function startAudio(sid) {
-  if (!navigator.mediaDevices || !window.MediaRecorder) return showFail('Здесь нельзя записывать звук. Введите текст вручную.');
+  if (!navigator.mediaDevices || !window.MediaRecorder) return showFail('Тут не можна записувати звук. Введіть текст вручну.');
   setSt('ask'); let s; // система сама спросит разрешение; запись начнётся только после согласия
   try { s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } }); }
   catch (e) {
     if (sid !== R.sid) return; setSt('idle');
     if (e.name === 'NotAllowedError' || e.name === 'SecurityError') return denied();
-    return showFail(e.name === 'NotFoundError' ? 'Микрофон не найден.' : 'Микрофон занят другим приложением. Закройте его и попробуйте снова.');
+    return showFail(e.name === 'NotFoundError' ? 'Мікрофон не знайдено.' : 'Мікрофон зайнятий іншим застосунком. Закрийте його й спробуйте знову.');
   }
   if (sid !== R.sid) return s.getTracks().forEach(t => t.stop());
   try {
     const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)), parts = [];
     R.stream = s; const mr = R.mr = new MediaRecorder(s, { ...(type && { mimeType: type }), audioBitsPerSecond: 32000 });
     mr.ondataavailable = e => e.data.size && parts.push(e.data);
-    mr.onstop = () => { const sec = (Date.now() - R.t0) / 1000, b = new Blob(parts, { type: mr.mimeType || 'audio/webm' }); R.mr = null; release(); if (sec < .8 || !b.size) { setSt('idle'); return toast('Слишком короткая запись. Нажмите, говорите и нажмите ещё раз'); } R.blob = b; transcribe(); };
+    mr.onstop = () => { const sec = (Date.now() - R.t0) / 1000, b = new Blob(parts, { type: mr.mimeType || 'audio/webm' }); R.mr = null; release(); if (sec < .8 || !b.size) { setSt('idle'); return toast('Запис надто короткий. Натисніть, говоріть і натисніть ще раз'); } R.blob = b; transcribe(); };
     try { R.ac = new AudioContext(); R.an = R.ac.createAnalyser(); R.an.fftSize = 512; R.ac.createMediaStreamSource(s).connect(R.an); } catch { R.an = null; }
     mr.start(1000); R.t0 = Date.now(); setSt('rec'); R.ti = setInterval(tick, 250); meter();
-  } catch { R.mr = null; release(); setSt('idle'); showFail('Не удалось начать запись. Попробуйте ещё раз.'); }
+  } catch { R.mr = null; release(); setSt('idle'); showFail('Не вдалося почати запис. Спробуйте ще раз.'); }
 }
 
 async function toWav(blob) { // Gemini надёжнее всего принимает WAV: 16 кГц, моно
@@ -552,13 +553,13 @@ const auth = (p, k) => p === 'gemini' ? { 'x-goog-api-key': k } : { Authorizatio
 const badKey = e => e.st === 401 || (e.st === 400 && /api.?key/i.test(e.message));
 const noModel = e => e.st === 404 || /model/i.test(e.code) || (e.st === 403 && /model/i.test(e.message));
 function why(e) {
-  if (e.name === 'AbortError') return 'Сервис слишком долго не отвечает.';
-  if (!(e instanceof ApiErr)) return e instanceof TypeError ? 'Нет связи с сервисом. Проверьте интернет.' : 'Не удалось обработать запись.';
-  if (badKey(e)) return 'Ключ не подошёл. Проверьте его в настройках.';
-  if (e.st === 429) return /quota|billing|credit/i.test(e.code + e.message) ? 'На счёте сервиса закончились средства или лимит.' : 'Слишком много запросов. Подождите минуту.';
-  if (e.st === 402) return 'На счёте сервиса закончились средства.'; if (e.st === 403) return 'У ключа нет доступа к распознаванию, или сервис недоступен в вашей стране.';
-  if (e.st === 413) return 'Запись слишком длинная.'; if (e.st >= 500) return 'Сервис временно недоступен.';
-  return 'Сервис отклонил запрос (' + e.st + ').';
+  if (e.name === 'AbortError') return 'Сервіс надто довго не відповідає.';
+  if (!(e instanceof ApiErr)) return e instanceof TypeError ? 'Немає зв’язку із сервісом. Перевірте інтернет.' : 'Не вдалося обробити запис.';
+  if (badKey(e)) return 'Ключ не підійшов. Перевірте його в налаштуваннях.';
+  if (e.st === 429) return /quota|billing|credit/i.test(e.code + e.message) ? 'На рахунку сервісу закінчилися кошти або ліміт.' : 'Забагато запитів. Зачекайте хвилину.';
+  if (e.st === 402) return 'На рахунку сервісу закінчилися кошти.'; if (e.st === 403) return 'Ключ не має доступу до розпізнавання, або сервіс недоступний у вашій країні.';
+  if (e.st === 413) return 'Запис надто довгий.'; if (e.st >= 500) return 'Сервіс тимчасово недоступний.';
+  return 'Сервіс відхилив запит (' + e.st + ').';
 }
 async function recognize(p, k, blob, signal) {
   let last, wav; if (p === 'gemini') wav = await toWav(blob).catch(() => blob);
@@ -580,22 +581,22 @@ async function recognize(p, k, blob, signal) {
 }
 async function transcribe() {
   const sid = R.sid, blob = R.blob, p = settings.prov, k = settings.keys[p]; if (!blob) return;
-  $('fail').hidden = true; if (!k) return showFail('Не задан ключ для сервиса ' + PROV[p].name + '.', true);
+  $('fail').hidden = true; if (!k) return showFail('Не задано ключ для сервісу ' + PROV[p].name + '.', true);
   setSt('busy'); const ctl = R.ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 120000);
-  try { const t = await recognize(p, k, blob, ctl.signal); if (sid !== R.sid) return; setSt('idle'); R.blob = null; toast(addText(t) ? 'Текст добавлен' : 'Речь не распознана. Говорите ближе к микрофону'); }
-  catch (e) { if (sid !== R.sid) return; setSt('idle'); showFail(why(e) + ' Запись не потеряна.', true); }
+  try { const t = await recognize(p, k, blob, ctl.signal); if (sid !== R.sid) return; setSt('idle'); R.blob = null; toast(addText(t) ? 'Текст додано' : 'Мовлення не розпізнано. Говоріть ближче до мікрофона'); }
+  catch (e) { if (sid !== R.sid) return; setSt('idle'); showFail(why(e) + ' Запис не втрачено.', true); }
   finally { clearTimeout(to); }
 }
 
 /* Запасной вариант без ключа: в APK — системное распознавание Android (в WebView нет Web Speech), в браузере — SpeechRecognition */
-function live(t) { $('live').hidden = false; $('live').textContent = t || 'Слушаю, говорите…'; }
+function live(t) { $('live').hidden = false; $('live').textContent = t || 'Слухаю, говоріть…'; }
 async function startSpeech(sid) {
   const SR = plug('SpeechRecognition'), W = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const none = () => { setSt('idle'); showFail('Встроенное распознавание здесь недоступно. Добавьте ключ в настройках, и диктовка заработает.'); };
+  const none = () => { setSt('idle'); showFail('Вбудоване розпізнавання тут недоступне. Додайте ключ у налаштуваннях, і диктування запрацює.'); };
   let got = '', hyp = '';
   const begin = () => { R.t0 = Date.now(); R.an = null; setSt('rec'); live(''); R.ti = setInterval(tick, 250); };
   const commit = () => { const h = hyp.trim(); hyp = ''; if (h) got += (got ? ' ' : '') + h; };
-  const finish = () => { commit(); release(); setSt('idle'); toast(addText(got) ? 'Текст добавлен' : 'Речь не распознана. Говорите ближе к микрофону'); };
+  const finish = () => { commit(); release(); setSt('idle'); toast(addText(got) ? 'Текст додано' : 'Мовлення не розпізнано. Говоріть ближче до мікрофона'); };
   setSt('ask');
   if (SR) {
     try {
@@ -627,7 +628,7 @@ async function startSpeech(sid) {
   r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') { err = e.error; on = false; } };
   r.onend = () => {
     if (sid !== R.sid) return; commit(); if (on) { try { return r.start(); } catch {} } R.stopSp = null;
-    if (err && !got) { release(); setSt('idle'); if (err === 'not-allowed') return denied(); return err === 'network' ? showFail('Встроенному распознаванию нужен интернет.') : none(); }
+    if (err && !got) { release(); setSt('idle'); if (err === 'not-allowed') return denied(); return err === 'network' ? showFail('Вбудованому розпізнаванню потрібен інтернет.') : none(); }
     finish();
   };
   R.stopSp = quiet => { on = false; try { quiet ? r.abort() : r.stop(); } catch {} };
@@ -638,56 +639,56 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { wri
 /* ===== Настройки ===== */
 function kmsg(t, ok) { const e = $('kmsg'); e.hidden = !t; e.textContent = t || ''; e.className = 'msg ' + (ok ? 'ok' : 'no'); }
 function renderSet() {
-  const p = settings.prov; $('provs').innerHTML = Object.entries(PROV).map(([k, v]) => `<label class="pv-r"><input type="radio" name="prov" value="${k}" ${k === p ? 'checked' : ''}><span><b>${v.name}</b><small>${v.note}</small></span>${settings.keys[k] ? '<em>Ключ есть</em>' : ''}</label>`).join('');
+  const p = settings.prov; $('provs').innerHTML = Object.entries(PROV).map(([k, v]) => `<label class="pv-r"><input type="radio" name="prov" value="${k}" ${k === p ? 'checked' : ''}><span><b>${v.name}</b><small>${v.note}</small></span>${settings.keys[k] ? '<em>Ключ є</em>' : ''}</label>`).join('');
   $('keyl').textContent = 'API-ключ ' + PROV[p].name; $('key').value = settings.keys[p] || ''; $('key').type = 'password'; $('keyurl').href = PROV[p].url;
   const pc = Math.min(100, Math.round(LS.used() / LIMIT * 100)); $('meter').firstElementChild.style.width = Math.max(1, pc) + '%'; $('meter').classList.toggle('hot', pc > 85);
-  $('mtxt').textContent = `Занято ${pc}%` + (pc > 85 ? '. Сделайте копию и удалите лишние фото или рецепты.' : '. Фото сжимаются автоматически.') + (memOnly ? ' В этом просмотре данные не сохраняются.' : '');
+  $('mtxt').textContent = `Зайнято ${pc}%` + (pc > 85 ? '. Зробіть копію та видаліть зайві фото або рецепти.' : '. Фото стискаються автоматично.') + (memOnly ? ' У цьому перегляді дані не зберігаються.' : '');
 }
 function saveKey(quiet) {
-  const v = $('key').value.trim(); if (v && !/^[\x21-\x7e]+$/.test(v)) { kmsg('В ключе есть лишние символы или пробелы. Скопируйте его заново.'); return false; }
+  const v = $('key').value.trim(); if (v && !/^[\x21-\x7e]+$/.test(v)) { kmsg('У ключі є зайві символи або пробіли. Скопіюйте його ще раз.'); return false; }
   const n = { ...settings, keys: { ...settings.keys } }; if (v) n.keys[n.prov] = v; else delete n.keys[n.prov];
-  try { LS.set('cn.settings', JSON.stringify(n)); } catch { kmsg('Память заполнена, ключ не сохранён.'); return false; }
-  settings = n; renderSet(); if (!quiet) kmsg(v ? 'Ключ сохранён' : 'Ключ удалён. Будет работать встроенное распознавание.', true); return true;
+  try { LS.set('cn.settings', JSON.stringify(n)); } catch { kmsg('Пам’ять заповнена, ключ не збережено.'); return false; }
+  settings = n; renderSet(); if (!quiet) kmsg(v ? 'Ключ збережено' : 'Ключ видалено. Працюватиме вбудоване розпізнавання.', true); return true;
 }
 $('provs').addEventListener('change', e => { const n = { ...settings, prov: e.target.value }; try { LS.set('cn.settings', JSON.stringify(n)); } catch {} settings = n; renderSet(); kmsg(''); });
 async function testKey() {
-  if (!saveKey(true)) return; const p = settings.prov, k = settings.keys[p]; if (!k) return kmsg('Сначала вставьте ключ.');
-  const b = $('ktest'); b.disabled = true; b.textContent = 'Проверяю…'; kmsg(''); const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  if (!saveKey(true)) return; const p = settings.prov, k = settings.keys[p]; if (!k) return kmsg('Спочатку вставте ключ.');
+  const b = $('ktest'); b.disabled = true; b.textContent = 'Перевіряю…'; kmsg(''); const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
   let m, ok = false;
-  try { await api(PROV[p].base + '/models' + (p === 'gemini' ? '?pageSize=1' : ''), { headers: auth(p, k), signal: c.signal }); m = 'Ключ работает'; ok = true; }
-  catch (e) { m = badKey(e) ? 'Ключ не подошёл. Проверьте, что скопировали его целиком.' : why(e); }
-  clearTimeout(t); b.disabled = false; b.textContent = 'Проверить'; if (settings.prov === p) kmsg(m, ok);
+  try { await api(PROV[p].base + '/models' + (p === 'gemini' ? '?pageSize=1' : ''), { headers: auth(p, k), signal: c.signal }); m = 'Ключ працює'; ok = true; }
+  catch (e) { m = badKey(e) ? 'Ключ не підійшов. Перевірте, чи скопіювали його повністю.' : why(e); }
+  clearTimeout(t); b.disabled = false; b.textContent = 'Перевірити'; if (settings.prov === p) kmsg(m, ok);
 }
 
 /* ===== Экспорт и импорт ===== */
 async function exportJSON() {
-  if (!recipes.length) return toast('Пока нечего сохранять: рецептов нет');
+  if (!recipes.length) return toast('Поки нічого зберігати: рецептів немає');
   const d = new Date(), z = n => String(n).padStart(2, '0'), name = `CookNote_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}.json`;
   const data = JSON.stringify({ app: 'CookNote', version: 1, exportedAt: d.toISOString(), recipes: recipes.map(r => ({ ...r, photo: photoOf(r) })) });
   const FS = plug('Filesystem'), SH = plug('Share');
-  if (!FS) { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); return toast('Копия готова: ' + plural(recipes.length, 'рецепт', 'рецепта', 'рецептов')); }
+  if (!FS) { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); return toast('Копія готова: ' + plural(recipes.length, 'рецепт', 'рецепти', 'рецептів')); }
   let doc = false; const w = dir => FS.writeFile({ path: dir === 'CACHE' ? name : 'CookNote/' + name, data, directory: dir, encoding: 'utf8', recursive: true });
-  try { await w('DOCUMENTS'); doc = true; toast('Копия лежит в папке «Документы/CookNote»', 5000); } catch {}
-  try { const f = await w('CACHE'); await SH.share({ title: name, files: [f.uri], dialogTitle: 'Отправить копию рецептов' }); }
-  catch (e) { if (!doc && !/cancel/i.test((e && e.message) || '')) toast('Не удалось сохранить копию. Проверьте свободное место'); }
+  try { await w('DOCUMENTS'); doc = true; toast('Копія лежить у папці «Documents/CookNote»', 5000); } catch {}
+  try { const f = await w('CACHE'); await SH.share({ title: name, files: [f.uri], dialogTitle: 'Надіслати копію рецептів' }); }
+  catch (e) { if (!doc && !/cancel/i.test((e && e.message) || '')) toast('Не вдалося зберегти копію. Перевірте вільне місце'); }
 }
 $('fjson').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; let src;
-  try { const j = JSON.parse(await f.text()); src = Array.isArray(j) ? j : j.recipes; if (!Array.isArray(src)) throw 0; } catch { return ask('Файл не подошёл', 'Это не копия рецептов CookNote. Выберите файл .json, созданный кнопкой «Экспорт».', 'Понятно'); }
+  try { const j = JSON.parse(await f.text()); src = Array.isArray(j) ? j : j.recipes; if (!Array.isArray(src)) throw 0; } catch { return ask('Файл не підійшов', 'Це не копія рецептів CookNote. Виберіть файл .json, створений кнопкою «Експорт».', 'Зрозуміло'); }
   const map = new Map(recipes.map(r => [r.id, r])), seen = new Set(), imp = [];
   for (const x of src) { const r = clean(x); if (!r || seen.has(r.id)) continue; seen.add(r.id); r.photo = false; imp.push([r, typeof x.photo === 'string' && PH.test(x.photo) ? x.photo : null]); }
-  if (!imp.length) return ask('Рецептов не найдено', 'В этом файле нет рецептов.', 'Понятно');
+  if (!imp.length) return ask('Рецептів не знайдено', 'У цьому файлі немає рецептів.', 'Зрозуміло');
   const dup = imp.filter(([r]) => map.has(r.id)).length;
-  if (!await ask('Импортировать рецепты?', `В файле: ${plural(imp.length, 'рецепт', 'рецепта', 'рецептов')}.` + (dup ? `\nУже есть в книге: ${dup}. Они заменятся версией из файла.` : '') + '\nОстальные ваши рецепты останутся.', 'Импортировать', 'Отмена')) return;
+  if (!await ask('Імпортувати рецепти?', `У файлі: ${plural(imp.length, 'рецепт', 'рецепти', 'рецептів')}.` + (dup ? `\nУже є в книзі: ${dup}. Їх буде замінено версією з файлу.` : '') + '\nРешта ваших рецептів залишиться.', 'Імпортувати', 'Скасувати')) return;
   for (const [r] of imp) { const o = map.get(r.id); map.set(r.id, o ? { ...r, photo: o.photo } : r); }
-  let next = [...map.values()]; try { saveList(next); } catch { return ask('Не хватает памяти', 'Импорт отменён, ваши рецепты не изменились. Удалите лишнее и повторите.', 'Понятно'); }
-  recipes = next; let lost = 0; toast('Импортирую…', 60000);
+  let next = [...map.values()]; try { saveList(next); } catch { return ask('Бракує пам’яті', 'Імпорт скасовано, ваші рецепти не змінилися. Видаліть зайве й повторіть.', 'Зрозуміло'); }
+  recipes = next; let lost = 0; toast('Імпортую…', 60000);
   for (const [r, p] of imp) {
     const t = map.get(r.id); if (p) { let d = p; try { if (p.length > 220000) d = await shrink(p); if (await putPhoto(r.id, d)) t.photo = true; else lost++; } catch { lost++; } } else if (t.photo) { LS.del('cn.photo.' + r.id); t.photo = false; }
     delete checks[r.id];
   }
   try { saveList(next); } catch {}
-  renderSet(); toast(`Готово: ${plural(imp.length, 'рецепт', 'рецепта', 'рецептов')}` + (lost ? `. Не поместилось фото: ${lost}` : ''), lost ? 6000 : 3000);
+  renderSet(); toast(`Готово: ${plural(imp.length, 'рецепт', 'рецепти', 'рецептів')}` + (lost ? `. Не вмістилося фото: ${lost}` : ''), lost ? 6000 : 3000);
 };
 
 /* ===== Навигация ===== */
@@ -716,7 +717,7 @@ if (plug('App')) plug('App').addListener('backButton', back);
 
 go('list');
 const draft = readJSON('cn.draft', null);
-if (draft && Array.isArray(draft.ing) && typeof draft.title === 'string') { openEditor(null, { ...draft, img: PH.test(draft.img) ? draft.img : null, steps: str(draft.steps, 100000) }); toast(draft.lost ? 'Черновик восстановлен, фото выберите заново' : 'Восстановлен несохранённый рецепт'); }
+if (draft && Array.isArray(draft.ing) && typeof draft.title === 'string') { openEditor(null, { ...draft, cat: uaCat(draft.cat), stub: uaCat(draft.stub), img: PH.test(draft.img) ? draft.img : null, steps: str(draft.steps, 100000) }); toast(draft.lost ? 'Чернетку відновлено, фото виберіть знову' : 'Відновлено незбережений рецепт'); }
 </script>
 </body>
 </html>
