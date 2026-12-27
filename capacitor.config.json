@@ -1,0 +1,13 @@
+{
+  "appId": "com.cooknote.app",
+  "appName": "CookNote",
+  "webDir": "www",
+  "backgroundColor": "#FBF3E6",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
