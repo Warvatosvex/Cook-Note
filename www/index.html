@@ -30,6 +30,7 @@ svg{display:block}
 .i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 
+body::before{content:"";position:fixed;z-index:6;top:0;left:0;right:0;height:var(--st);background:var(--bg)} /* текст не заезжает под часы */
 .screen{display:none;max-width:680px;margin:0 auto;min-height:100vh;min-height:100dvh;
   padding:calc(var(--st) + 12px) calc(var(--sr) + 16px) calc(var(--sb) + 100px) calc(var(--sl) + 16px)}
 .screen.on{display:block}
@@ -471,7 +472,7 @@ async function leaveEditor() {
 const PROV = {
   openai: { name: 'OpenAI', note: 'Whisper і GPT-Transcribe', url: 'https://platform.openai.com/api-keys', base: 'https://api.openai.com/v1', models: ['gpt-transcribe', 'whisper-1'] },
   groq: { name: 'Groq', note: 'Whisper Large v3', url: 'https://console.groq.com/keys', base: 'https://api.groq.com/openai/v1', models: ['whisper-large-v3-turbo', 'whisper-large-v3'] },
-  gemini: { name: 'Google Gemini', note: 'Gemini Flash', url: 'https://aistudio.google.com/apikey', base: 'https://generativelanguage.googleapis.com/v1beta', models: ['gemini-3.8-flash', 'gemini-flash-latest'] }
+  gemini: { name: 'Google Gemini', note: 'Gemini Transcribe', url: 'https://aistudio.google.com/apikey', base: 'https://generativelanguage.googleapis.com/v1beta', models: ['gemini-3.5-transcribe', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'] }
 };
 const MAXSEC = 420;
 const R = { st: 'idle', sid: 0 }; // idle | ask | rec | busy
@@ -479,7 +480,7 @@ const mmss = s => String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60 | 0)
 function drawMic() {
   const b = $('mic'); b.classList.toggle('rec', R.st === 'rec'); b.disabled = R.st === 'busy' || R.st === 'ask';
   b.innerHTML = R.st === 'rec' ? `<i class="dot"></i><span class="t" id="rt">${mmss((Date.now() - R.t0) / 1000)}</span>${R.an ? '<span class="lv" id="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ''}Зупинити`
-    : R.st === 'busy' ? '<i class="spin"></i>Розпізнаю мовлення…' : R.st === 'ask' ? '<i class="spin"></i>Вмикаю мікрофон…' : '<span aria-hidden="true">🎙️</span>Надиктувати спосіб приготування';
+    : R.st === 'busy' ? '<i class="spin"></i>' + (R.note || 'Розпізнаю мовлення…') : R.st === 'ask' ? '<i class="spin"></i>Вмикаю мікрофон…' : '<span aria-hidden="true">🎙️</span><span style="max-width:200px">Надиктувати спосіб приготування</span>';
 }
 function setSt(s) { R.st = s; drawMic(); }
 function tick() {
@@ -529,7 +530,7 @@ async function startAudio(sid) {
     const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)), parts = [];
     R.stream = s; const mr = R.mr = new MediaRecorder(s, { ...(type && { mimeType: type }), audioBitsPerSecond: 32000 });
     mr.ondataavailable = e => e.data.size && parts.push(e.data);
-    mr.onstop = () => { const sec = (Date.now() - R.t0) / 1000, b = new Blob(parts, { type: mr.mimeType || 'audio/webm' }); R.mr = null; release(); if (sec < .8 || !b.size) { setSt('idle'); return toast('Запис надто короткий. Натисніть, говоріть і натисніть ще раз'); } R.blob = b; transcribe(); };
+    mr.onstop = () => { const sec = (Date.now() - R.t0) / 1000, b = new Blob(parts, { type: mr.mimeType || 'audio/webm' }); R.mr = null; release(); if (sec < .8 || !b.size) { setSt('idle'); return toast('Запис надто короткий. Натисніть, говоріть і натисніть ще раз'); } R.blob = b; R.sec = sec; transcribe(); };
     try { R.ac = new AudioContext(); R.an = R.ac.createAnalyser(); R.an.fftSize = 512; R.ac.createMediaStreamSource(s).connect(R.an); } catch { R.an = null; }
     mr.start(1000); R.t0 = Date.now(); setSt('rec'); R.ti = setInterval(tick, 250); meter();
   } catch { R.mr = null; release(); setSt('idle'); showFail('Не вдалося почати запис. Спробуйте ще раз.'); }
@@ -558,34 +559,45 @@ function why(e) {
   if (badKey(e)) return 'Ключ не підійшов. Перевірте його в налаштуваннях.';
   if (e.st === 429) return /quota|billing|credit/i.test(e.code + e.message) ? 'На рахунку сервісу закінчилися кошти або ліміт.' : 'Забагато запитів. Зачекайте хвилину.';
   if (e.st === 402) return 'На рахунку сервісу закінчилися кошти.'; if (e.st === 403) return 'Ключ не має доступу до розпізнавання, або сервіс недоступний у вашій країні.';
-  if (e.st === 413) return 'Запис надто довгий.'; if (e.st >= 500) return 'Сервіс тимчасово недоступний.';
+  if (e.st === 413) return 'Запис надто довгий.'; if (e.st >= 500) return `Сервіс перевантажений або недоступний (код ${e.st}). Спробуйте за хвилину або виберіть інший сервіс у налаштуваннях.`;
   return 'Сервіс відхилив запит (' + e.st + ').';
 }
-async function recognize(p, k, blob, signal) {
-  let last, wav; if (p === 'gemini') wav = await toWav(blob).catch(() => blob);
-  for (const m of PROV[p].models) {
-    try {
-      if (p === 'gemini') {
-        const j = await api(`${PROV.gemini.base}/models/${m}:generateContent`, { method: 'POST', signal, headers: { ...auth(p, k), 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [
-          { text: 'Дословно запиши русскую речь из аудио: это способ приготовления блюда. Расставь знаки препинания, числа пиши цифрами. Ничего не добавляй от себя и не сокращай. Верни только текст. Если речи нет, верни пустую строку.' },
-          { inlineData: { mimeType: wav.type.split(';')[0], data: await b64(wav) } }] }] }) });
-        const c = j.candidates && j.candidates[0]; return ((c && c.content && c.content.parts) || []).filter(x => x.text && !x.thought).map(x => x.text).join('').trim();
-      }
-      const f = new FormData(), t = blob.type; f.append('file', blob, 'recipe.' + (t.includes('mp4') ? 'm4a' : t.includes('ogg') ? 'ogg' : 'webm'));
-      f.append('model', m); f.append('response_format', 'json'); f.append('prompt', 'Кулинарный рецепт на русском языке: как приготовить блюдо по шагам.');
-      if (m.startsWith('whisper')) f.append('language', 'ru');
-      return ((await api(PROV[p].base + '/audio/transcriptions', { method: 'POST', signal, headers: auth(p, k), body: f })).text || '').trim();
-    } catch (e) { last = e; if (!(e instanceof ApiErr) || badKey(e) || !noModel(e)) throw e; }
+async function askModel(p, k, m, blob, signal) { // один запрос к одной модели
+  if (p === 'gemini') {
+    const stt = m.includes('transcribe'), mime = blob.type.split(';')[0].replace('audio/mp4', 'audio/m4a'), audio = { inlineData: { mimeType: mime, data: await b64(blob) } };
+    const body = stt ? { contents: [{ role: 'user', parts: [audio] }], generationConfig: { audioTranscriptionConfig: { languageCodes: ['ru-RU'] } } }
+      : { contents: [{ role: 'user', parts: [{ text: 'Дословно запиши русскую речь из аудио: это способ приготовления блюда. Расставь знаки препинания, числа пиши цифрами. Ничего не добавляй от себя и не сокращай. Верни только текст. Если речи нет, верни пустую строку.' }, audio] }], ...(m === 'gemini-3.8-flash' && { generationConfig: { thinkingConfig: { thinkingLevel: 'low' } } }) };
+    const j = await api(`${PROV.gemini.base}/models/${m}:generateContent`, { method: 'POST', signal, headers: { ...auth(p, k), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const c = j.candidates && j.candidates[0], one = x => { const a = x.audioTranscription || {}; return x.thought ? '' : x.text || a.text || (a.words || []).map(w => w.word).join(' '); };
+    return ((c && c.content && c.content.parts) || []).map(one).join('').trim();
   }
-  throw last;
+  const f = new FormData(), t = blob.type; f.append('file', blob, 'recipe.' + (t.includes('mp4') ? 'm4a' : t.includes('ogg') ? 'ogg' : 'webm'));
+  f.append('model', m); f.append('response_format', 'json'); f.append('prompt', 'Кулинарный рецепт на русском языке: как приготовить блюдо по шагам.');
+  if (m.startsWith('whisper')) f.append('language', 'ru');
+  return ((await api(PROV[p].base + '/audio/transcriptions', { method: 'POST', signal, headers: auth(p, k), body: f })).text || '').trim();
+}
+// Сбой или долгое молчание одной модели — сразу пробуем следующую, в конце ещё раз первую (для Gemini — уже в WAV)
+async function recognize(p, k, blob, signal, sec) {
+  const ms = PROV[p].models, limit = (15 + sec * .4) * 1000; let err = null, empty = false;
+  for (let n = 0; n <= ms.length; n++) {
+    if (n === ms.length) { if (empty) break; await wait(800); }
+    if (signal.aborted) break;
+    if (n) { R.note = 'Пробую ще раз…'; drawMic(); }
+    const c = new AbortController(), stop = () => c.abort(), t = setTimeout(stop, limit); signal.addEventListener('abort', stop);
+    try {
+      const a = n === ms.length && p === 'gemini' ? await toWav(blob).catch(() => blob) : blob, x = await askModel(p, k, ms[n % ms.length], a, c.signal);
+      if (x) return x; empty = true;
+    } catch (e) { if (badKey(e) || signal.aborted) throw e; if (!err || !noModel(e)) err = e; }
+    finally { clearTimeout(t); signal.removeEventListener('abort', stop); }
+  }
+  if (empty) return ''; throw err;
 }
 async function transcribe() {
   const sid = R.sid, blob = R.blob, p = settings.prov, k = settings.keys[p]; if (!blob) return;
   $('fail').hidden = true; if (!k) return showFail('Не задано ключ для сервісу ' + PROV[p].name + '.', true);
-  setSt('busy'); const ctl = R.ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 120000);
-  try { const t = await recognize(p, k, blob, ctl.signal); if (sid !== R.sid) return; setSt('idle'); R.blob = null; toast(addText(t) ? 'Текст додано' : 'Мовлення не розпізнано. Говоріть ближче до мікрофона'); }
+  R.note = ''; setSt('busy'); const ctl = R.ctl = new AbortController();
+  try { const t = await recognize(p, k, blob, ctl.signal, R.sec || 0); if (sid !== R.sid) return; setSt('idle'); R.blob = null; toast(addText(t) ? 'Текст додано' : 'Мовлення не розпізнано. Говоріть ближче до мікрофона'); }
   catch (e) { if (sid !== R.sid) return; setSt('idle'); showFail(why(e) + ' Запис не втрачено.', true); }
-  finally { clearTimeout(to); }
 }
 
 /* Запасной вариант без ключа: в APK — системное распознавание Android (в WebView нет Web Speech), в браузере — SpeechRecognition */
